@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// A coarse layout mode intended for high-level view branching.
 public enum DeviceLayout: Sendable, Equatable {
     case compact
     case regular

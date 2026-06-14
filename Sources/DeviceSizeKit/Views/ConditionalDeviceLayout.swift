@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Builds SwiftUI content from a `DeviceLayoutContext` derived from the current container.
 public struct ConditionalDeviceLayout<Content: View>: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.verticalSizeClass) private var verticalSizeClass
@@ -15,10 +16,12 @@ public struct ConditionalDeviceLayout<Content: View>: View {
 
     private let content: (DeviceLayoutContext) -> Content
 
+    /// Creates a layout container whose content receives the full device context.
     public init(@ViewBuilder content: @escaping (DeviceLayoutContext) -> Content) {
         self.content = content
     }
 
+    /// Creates a layout container for callers that only need platform and layout.
     public init(@ViewBuilder content: @escaping (DevicePlatform, DeviceLayout) -> Content) {
         self.content = { context in
             content(context.platform, context.layout)

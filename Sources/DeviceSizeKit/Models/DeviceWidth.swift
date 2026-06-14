@@ -7,6 +7,7 @@
 
 import CoreGraphics
 
+/// A configurable width bucket derived from the current container width.
 public enum DeviceWidth: Sendable, Equatable {
     case compact
     case regular

@@ -8,6 +8,10 @@
 import SwiftUI
 
 public extension View {
+    /// Installs DeviceSizeKit's environment values for conditional layout.
+    ///
+    /// Apply this near the root of a scene or preview. The optional platform
+    /// override is useful for previews and tests.
     func deviceSizeContainer(
         configuration: DeviceLayoutConfiguration = .default,
         platformOverride: DevicePlatform? = nil

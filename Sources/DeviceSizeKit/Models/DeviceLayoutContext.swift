@@ -7,17 +7,36 @@
 
 import SwiftUI
 
+/// The full set of device and container values passed into `ConditionalDeviceLayout`.
 public struct DeviceLayoutContext: Sendable, Equatable {
+    /// The current platform family, with iPad detected at runtime on iOS.
     public let platform: DevicePlatform
+
+    /// The coarse compact-or-regular layout mode.
     public let layout: DeviceLayout
+
+    /// The current container width in points.
     public let width: CGFloat
+
+    /// The current container height in points.
     public let height: CGFloat
+
+    /// The current container size in points.
     public let size: CGSize
+
+    /// The configured width bucket for the current container width.
     public let widthClass: DeviceWidth
+
+    /// The configuration used to derive layout and width values.
     public let layoutConfiguration: DeviceLayoutConfiguration
+
+    /// SwiftUI's horizontal size class, when available.
     public let horizontalSizeClass: UserInterfaceSizeClass?
+
+    /// SwiftUI's vertical size class, when available.
     public let verticalSizeClass: UserInterfaceSizeClass?
 
+    /// Creates a context from explicit width and height values.
     public init(
         platform: DevicePlatform,
         layout: DeviceLayout,
@@ -39,6 +58,7 @@ public struct DeviceLayoutContext: Sendable, Equatable {
         self.verticalSizeClass = verticalSizeClass
     }
 
+    /// Creates a context from a `CGSize`.
     public init(
         platform: DevicePlatform,
         layout: DeviceLayout,
@@ -61,16 +81,19 @@ public struct DeviceLayoutContext: Sendable, Equatable {
 }
 
 public extension DeviceLayoutContext {
+    /// A convenience flag for compact-width iPhone layouts with regular vertical space.
     var isPhoneLandscapeLike: Bool {
         platform == .iOS &&
             horizontalSizeClass == .compact &&
             verticalSizeClass == .regular
     }
 
+    /// Whether the current width is at least the configured wide breakpoint.
     var isWide: Bool {
         width >= layoutConfiguration.wideWidthMinimum
     }
 
+    /// Returns whether the current width is at least the supplied point value.
     func isAtLeast(_ width: CGFloat) -> Bool {
         self.width >= width
     }

@@ -9,6 +9,10 @@
 import UIKit
 #endif
 
+/// The Apple platform family used when evaluating a device layout.
+///
+/// On iPad, `iPadOS` is detected from the runtime interface idiom because it
+/// still compiles under `os(iOS)`.
 public enum DevicePlatform: Sendable, Equatable {
     case iOS
     case iPadOS
