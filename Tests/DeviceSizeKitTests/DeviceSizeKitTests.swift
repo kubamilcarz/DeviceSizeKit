@@ -51,3 +51,55 @@ import SwiftUI
     #expect(context.isAtLeast(900))
     #expect(!context.isAtLeast(1_000))
 }
+
+@Test func configurationControlsWidthAndLayoutBreakpoints() {
+    let configuration = DeviceLayoutConfiguration(
+        compactWidthUpperBound: 500,
+        regularLayoutMinimumWidth: 650,
+        wideWidthMinimum: 800
+    )
+
+    #expect(DeviceWidth.current(width: 499, configuration: configuration) == .compact)
+    #expect(DeviceWidth.current(width: 500, configuration: configuration) == .regular)
+    #expect(DeviceWidth.current(width: 800, configuration: configuration) == .wide)
+    #expect(DeviceLayout.current(width: 649, horizontalSizeClass: nil, configuration: configuration) == .compact)
+    #expect(DeviceLayout.current(width: 650, horizontalSizeClass: nil, configuration: configuration) == .regular)
+}
+
+@Test func contextUsesConfiguredWideThreshold() {
+    let configuration = DeviceLayoutConfiguration(wideWidthMinimum: 800)
+    let context = DeviceLayoutContext(
+        platform: .iPadOS,
+        layout: .regular,
+        width: 850,
+        height: 1_024,
+        widthClass: .wide,
+        layoutConfiguration: configuration,
+        horizontalSizeClass: .regular,
+        verticalSizeClass: .regular
+    )
+
+    #expect(context.isWide)
+}
+
+@MainActor
+@Test func currentContextUsesConfigurationAndPlatformOverride() {
+    let configuration = DeviceLayoutConfiguration(
+        compactWidthUpperBound: 500,
+        regularLayoutMinimumWidth: 650,
+        wideWidthMinimum: 800
+    )
+
+    let context = DeviceLayoutContext.current(
+        size: CGSize(width: 800, height: 600),
+        layoutConfiguration: configuration,
+        platformOverride: .visionOS,
+        horizontalSizeClass: nil,
+        verticalSizeClass: nil
+    )
+
+    #expect(context.platform == .visionOS)
+    #expect(context.layout == .regular)
+    #expect(context.widthClass == .wide)
+    #expect(context.layoutConfiguration == configuration)
+}

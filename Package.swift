@@ -5,8 +5,8 @@ import PackageDescription
 let package = Package(
     name: "DeviceSizeKit",
     platforms: [
-        .iOS(.v15),
-        .macOS(.v12),
+        .iOS(.v17),
+        .macOS(.v14),
         .visionOS(.v1),
     ],
     products: [

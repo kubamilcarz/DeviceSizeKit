@@ -14,11 +14,14 @@ public enum DeviceWidth: Sendable, Equatable {
 }
 
 extension DeviceWidth {
-    static func current(width: CGFloat) -> DeviceWidth {
+    static func current(
+        width: CGFloat,
+        configuration: DeviceLayoutConfiguration = .default
+    ) -> DeviceWidth {
         switch width {
-        case ..<600:
+        case ..<configuration.compactWidthUpperBound:
             .compact
-        case ..<900:
+        case ..<configuration.wideWidthMinimum:
             .regular
         default:
             .wide

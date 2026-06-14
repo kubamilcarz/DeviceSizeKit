@@ -10,6 +10,8 @@ import SwiftUI
 public struct ConditionalDeviceLayout<Content: View>: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @Environment(\.deviceLayoutConfiguration) private var layoutConfiguration
+    @Environment(\.devicePlatformOverride) private var platformOverride
 
     private let content: (DeviceLayoutContext) -> Content
 
@@ -28,6 +30,8 @@ public struct ConditionalDeviceLayout<Content: View>: View {
             content(
                 DeviceLayoutContext.current(
                     size: geometry.size,
+                    layoutConfiguration: layoutConfiguration,
+                    platformOverride: platformOverride,
                     horizontalSizeClass: horizontalSizeClass,
                     verticalSizeClass: verticalSizeClass
                 )

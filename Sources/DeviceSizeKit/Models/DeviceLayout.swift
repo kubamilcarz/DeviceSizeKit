@@ -13,11 +13,15 @@ public enum DeviceLayout: Sendable, Equatable {
 }
 
 extension DeviceLayout {
-    static func current(width: CGFloat, horizontalSizeClass: UserInterfaceSizeClass?) -> DeviceLayout {
+    static func current(
+        width: CGFloat,
+        horizontalSizeClass: UserInterfaceSizeClass?,
+        configuration: DeviceLayoutConfiguration = .default
+    ) -> DeviceLayout {
         if let horizontalSizeClass {
             return horizontalSizeClass == .compact ? .compact : .regular
         }
 
-        return width < 700 ? .compact : .regular
+        return width < configuration.regularLayoutMinimumWidth ? .compact : .regular
     }
 }

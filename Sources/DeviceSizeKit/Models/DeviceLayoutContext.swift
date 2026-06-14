@@ -14,6 +14,7 @@ public struct DeviceLayoutContext: Sendable, Equatable {
     public let height: CGFloat
     public let size: CGSize
     public let widthClass: DeviceWidth
+    public let layoutConfiguration: DeviceLayoutConfiguration
     public let horizontalSizeClass: UserInterfaceSizeClass?
     public let verticalSizeClass: UserInterfaceSizeClass?
 
@@ -23,6 +24,7 @@ public struct DeviceLayoutContext: Sendable, Equatable {
         width: CGFloat,
         height: CGFloat,
         widthClass: DeviceWidth,
+        layoutConfiguration: DeviceLayoutConfiguration = .default,
         horizontalSizeClass: UserInterfaceSizeClass?,
         verticalSizeClass: UserInterfaceSizeClass?
     ) {
@@ -32,6 +34,7 @@ public struct DeviceLayoutContext: Sendable, Equatable {
         self.height = height
         self.size = CGSize(width: width, height: height)
         self.widthClass = widthClass
+        self.layoutConfiguration = layoutConfiguration
         self.horizontalSizeClass = horizontalSizeClass
         self.verticalSizeClass = verticalSizeClass
     }
@@ -41,6 +44,7 @@ public struct DeviceLayoutContext: Sendable, Equatable {
         layout: DeviceLayout,
         size: CGSize,
         widthClass: DeviceWidth,
+        layoutConfiguration: DeviceLayoutConfiguration = .default,
         horizontalSizeClass: UserInterfaceSizeClass?,
         verticalSizeClass: UserInterfaceSizeClass?
     ) {
@@ -50,6 +54,7 @@ public struct DeviceLayoutContext: Sendable, Equatable {
         self.height = size.height
         self.size = size
         self.widthClass = widthClass
+        self.layoutConfiguration = layoutConfiguration
         self.horizontalSizeClass = horizontalSizeClass
         self.verticalSizeClass = verticalSizeClass
     }
@@ -63,7 +68,7 @@ public extension DeviceLayoutContext {
     }
 
     var isWide: Bool {
-        width >= 900
+        width >= layoutConfiguration.wideWidthMinimum
     }
 
     func isAtLeast(_ width: CGFloat) -> Bool {
@@ -75,14 +80,21 @@ extension DeviceLayoutContext {
     @MainActor
     static func current(
         size: CGSize,
+        layoutConfiguration: DeviceLayoutConfiguration,
+        platformOverride: DevicePlatform?,
         horizontalSizeClass: UserInterfaceSizeClass?,
         verticalSizeClass: UserInterfaceSizeClass?
     ) -> DeviceLayoutContext {
         DeviceLayoutContext(
-            platform: DevicePlatform.current,
-            layout: DeviceLayout.current(width: size.width, horizontalSizeClass: horizontalSizeClass),
+            platform: platformOverride ?? DevicePlatform.current,
+            layout: DeviceLayout.current(
+                width: size.width,
+                horizontalSizeClass: horizontalSizeClass,
+                configuration: layoutConfiguration
+            ),
             size: size,
-            widthClass: DeviceWidth.current(width: size.width),
+            widthClass: DeviceWidth.current(width: size.width, configuration: layoutConfiguration),
+            layoutConfiguration: layoutConfiguration,
             horizontalSizeClass: horizontalSizeClass,
             verticalSizeClass: verticalSizeClass
         )
