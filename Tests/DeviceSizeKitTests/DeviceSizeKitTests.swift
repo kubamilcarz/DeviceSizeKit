@@ -1,3 +1,10 @@
+//
+//  DeviceSizeKitTests.swift
+//  DeviceSizeKit
+//
+//  Created by Kuba Milcarz on 14/06/2026.
+//
+
 import Testing
 import SwiftUI
 @testable import DeviceSizeKit
