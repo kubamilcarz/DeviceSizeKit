@@ -110,3 +110,28 @@ import SwiftUI
     #expect(context.widthClass == .wide)
     #expect(context.layoutConfiguration == configuration)
 }
+
+@Test func contextHingeStatusDefaultsToNilAndIsStored() {
+    let plain = DeviceLayoutContext(
+        platform: .iOS,
+        layout: .compact,
+        width: 400,
+        height: 800,
+        widthClass: .compact,
+        horizontalSizeClass: .compact,
+        verticalSizeClass: .regular
+    )
+    let folded = DeviceLayoutContext(
+        platform: .iOS,
+        layout: .regular,
+        width: 700,
+        height: 800,
+        widthClass: .regular,
+        horizontalSizeClass: .regular,
+        verticalSizeClass: .regular,
+        hingeStatus: .partiallyOpen
+    )
+
+    #expect(plain.hingeStatus == nil)
+    #expect(folded.hingeStatus == .partiallyOpen)
+}

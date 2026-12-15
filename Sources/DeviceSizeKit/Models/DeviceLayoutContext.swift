@@ -36,6 +36,9 @@ public struct DeviceLayoutContext: Sendable, Equatable {
     /// SwiftUI's vertical size class, when available.
     public let verticalSizeClass: UserInterfaceSizeClass?
 
+    /// The fold state on foldable devices, or `nil` when unavailable. Not intended for layout decisions.
+    public let hingeStatus: DeviceHingeStatus?
+
     /// Creates a context from explicit width and height values.
     public init(
         platform: DevicePlatform,
@@ -45,7 +48,8 @@ public struct DeviceLayoutContext: Sendable, Equatable {
         widthClass: DeviceWidth,
         layoutConfiguration: DeviceLayoutConfiguration = .default,
         horizontalSizeClass: UserInterfaceSizeClass?,
-        verticalSizeClass: UserInterfaceSizeClass?
+        verticalSizeClass: UserInterfaceSizeClass?,
+        hingeStatus: DeviceHingeStatus? = nil
     ) {
         self.platform = platform
         self.layout = layout
@@ -56,6 +60,7 @@ public struct DeviceLayoutContext: Sendable, Equatable {
         self.layoutConfiguration = layoutConfiguration
         self.horizontalSizeClass = horizontalSizeClass
         self.verticalSizeClass = verticalSizeClass
+        self.hingeStatus = hingeStatus
     }
 
     /// Creates a context from a `CGSize`.
@@ -66,7 +71,8 @@ public struct DeviceLayoutContext: Sendable, Equatable {
         widthClass: DeviceWidth,
         layoutConfiguration: DeviceLayoutConfiguration = .default,
         horizontalSizeClass: UserInterfaceSizeClass?,
-        verticalSizeClass: UserInterfaceSizeClass?
+        verticalSizeClass: UserInterfaceSizeClass?,
+        hingeStatus: DeviceHingeStatus? = nil
     ) {
         self.platform = platform
         self.layout = layout
@@ -77,6 +83,7 @@ public struct DeviceLayoutContext: Sendable, Equatable {
         self.layoutConfiguration = layoutConfiguration
         self.horizontalSizeClass = horizontalSizeClass
         self.verticalSizeClass = verticalSizeClass
+        self.hingeStatus = hingeStatus
     }
 }
 
@@ -106,7 +113,8 @@ extension DeviceLayoutContext {
         layoutConfiguration: DeviceLayoutConfiguration,
         platformOverride: DevicePlatform?,
         horizontalSizeClass: UserInterfaceSizeClass?,
-        verticalSizeClass: UserInterfaceSizeClass?
+        verticalSizeClass: UserInterfaceSizeClass?,
+        hingeStatus: DeviceHingeStatus? = nil
     ) -> DeviceLayoutContext {
         DeviceLayoutContext(
             platform: platformOverride ?? DevicePlatform.current,
@@ -119,7 +127,8 @@ extension DeviceLayoutContext {
             widthClass: DeviceWidth.current(width: size.width, configuration: layoutConfiguration),
             layoutConfiguration: layoutConfiguration,
             horizontalSizeClass: horizontalSizeClass,
-            verticalSizeClass: verticalSizeClass
+            verticalSizeClass: verticalSizeClass,
+            hingeStatus: hingeStatus
         )
     }
 }
