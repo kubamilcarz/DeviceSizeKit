@@ -99,10 +99,18 @@ RootView()
 
 On Apple platforms, iPadOS still compiles under `os(iOS)`, so `DevicePlatform.iPadOS` is derived from the runtime interface idiom rather than a compile-time `#if os(iPadOS)` check.
 
+## Foldable devices (iPhone Duo)
+
+`DeviceLayoutContext.hingeStatus` reports `.closed`, `.partiallyOpen`, or `.fullyOpen` on devices with a hinge. It is `nil` on devices without one, and on OS versions before iOS 27.1.
+
+Layout still comes from size classes and width, so the same code works on the outer and inner displays. Use `hingeStatus` only for effects that follow the fold, not to choose a layout. On iPhone Duo `platform` stays `.iOS` on both displays, so don't treat `.iOS` as meaning a small screen.
+
+Building with the hinge observer requires the Xcode 27.1 SDK.
+
 ## Core API
 
 - `ConditionalDeviceLayout` builds SwiftUI content from the current `DeviceLayoutContext`.
-- `DeviceLayoutContext` contains platform, layout, width, height, size, width bucket, and size classes.
+- `DeviceLayoutContext` contains platform, layout, width, height, size, width bucket, size classes, and hinge status.
 - `DevicePlatform` represents `.iOS`, `.iPadOS`, `.macOS`, and `.visionOS`.
 - `DeviceLayout` provides coarse `.compact` and `.regular` layout modes.
 - `DeviceWidth` provides configurable `.compact`, `.regular`, and `.wide` width buckets.

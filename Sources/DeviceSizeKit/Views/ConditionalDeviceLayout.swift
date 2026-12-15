@@ -14,6 +14,8 @@ public struct ConditionalDeviceLayout<Content: View>: View {
     @Environment(\.deviceLayoutConfiguration) private var layoutConfiguration
     @Environment(\.devicePlatformOverride) private var platformOverride
 
+    @State private var hingeStatus: DeviceHingeStatus?
+
     private let content: (DeviceLayoutContext) -> Content
 
     /// Creates a layout container whose content receives the full device context.
@@ -36,9 +38,11 @@ public struct ConditionalDeviceLayout<Content: View>: View {
                     layoutConfiguration: layoutConfiguration,
                     platformOverride: platformOverride,
                     horizontalSizeClass: horizontalSizeClass,
-                    verticalSizeClass: verticalSizeClass
+                    verticalSizeClass: verticalSizeClass,
+                    hingeStatus: hingeStatus
                 )
             )
         }
+        .modifier(DeviceHingeStatusObserver(status: $hingeStatus))
     }
 }
